@@ -139,9 +139,17 @@ resolve_input() {
 
 slugify() {
   local raw="$1"
+  local slug
   raw="${raw%.zip}"
   raw="${raw// /_}"
-  printf '%s' "$raw" | tr -cd 'A-Za-z0-9._-'
+  slug="$(printf '%s' "$raw" | tr -cd 'A-Za-z0-9._-')"
+
+  # Non-ASCII names must not resolve to the work/output root itself.
+  if [[ -z "$slug" || "$slug" == "." || "$slug" == ".." ]]; then
+    slug="project-$(printf '%s' "$raw" | sha256sum | cut -c 1-12)"
+  fi
+
+  printf '%s' "$slug"
 }
 
 find_project_root() {
@@ -333,6 +341,7 @@ detect_latex_engine() {
   local requested_engine="$3"
   local tex_program=""
   local class_engine=""
+  local target_dir
 
   if [[ -n "$requested_engine" ]]; then
     if normalize_latex_engine "$requested_engine"; then
@@ -360,6 +369,14 @@ detect_latex_engine() {
     exit 1
   fi
 
+  # Let latexmk use the configuration in its working directory without
+  # overriding its engine commands or PDF mode with our default flags.
+  target_dir="${project_root}/$(dirname "$target_rel")"
+  if [[ -f "${target_dir}/.latexmkrc" || -f "${target_dir}/latexmkrc" ]]; then
+    printf 'latexmkrc\n'
+    return
+  fi
+
   if class_engine="$(detect_class_latex_engine "$project_root" "$target_rel")"; then
     printf '%s\n' "$class_engine"
     return
@@ -372,6 +389,9 @@ latexmk_engine_arg() {
   local engine="$1"
 
   case "$engine" in
+    latexmkrc)
+      return 0
+      ;;
     pdflatex)
       printf -- '-pdf\n'
       ;;

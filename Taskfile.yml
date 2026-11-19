@@ -67,6 +67,14 @@ tasks:
           INPUT: projects/ECPP_ACCESS
           TARGET: manuscript/access.tex
 
+  ecpp-access-en:
+    desc: Compile ECPP IEEE Access manuscript (English version)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/ECPP_ACCESS
+          TARGET: manuscript/access_en.tex
+
   nadwpp:
     desc: Compile NA-DWPP paper in RA-L journal format (Japanese draft, lualatex)
     cmds:
@@ -82,6 +90,38 @@ tasks:
         vars:
           INPUT: projects/RAL2026_NADWPP
           TARGET: theory/derivations_full.tex
+
+  phd-plan1:
+    desc: Compile the PhD dissertation, structure option 1 (lualatex; output/thesis/main_plan1.pdf)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/phd_thesis/phd_dissertation/thesis
+          TARGET: main_plan1.tex
+
+  phd-plan2:
+    desc: Compile the PhD dissertation, structure option 2 (lualatex; output/thesis/main_plan2.pdf)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/phd_thesis/phd_dissertation/thesis
+          TARGET: main_plan2.tex
+  phd-ch1:
+    desc: Compile chapter 1 of the dissertation alone (lualatex; output/thesis/ch1_standalone.pdf; run thesis/tools/standalone_build_support.py first)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/phd_thesis/phd_dissertation/thesis
+          TARGET: ch1_standalone.tex
+
+  phd-ch6:
+    desc: Compile chapter 6 of the dissertation alone (lualatex; output/thesis/ch6_standalone.pdf)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/phd_thesis/phd_dissertation/thesis
+          TARGET: ch6_standalone.tex
+
 
   clean:
     desc: Remove extracted workspaces and compiled outputs

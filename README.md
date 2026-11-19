@@ -9,6 +9,7 @@ Docker ベースで TeX プロジェクトをコンパイルするための汎�
 3. 生成物を `output/<project-name>/` で確認する
 
 `projects/` に複数の入力があるときは、番号で対象を選択できます。
+日本語だけの名前など、英数字の出力名を生成できない場合は、`output/project-<名前のハッシュ>/` に保存します。
 
 ```bash
 task
@@ -53,6 +54,8 @@ task clean
 % !TeX program = lualatex
 % !TeX program = platex
 ```
+
+`LATEX_ENGINE` や上記コメントで指定していない場合、対象 `.tex` と同じディレクトリの `.latexmkrc`（または `latexmkrc`）を優先します。設定済みのエンジンや PDF 生成方式をそのまま使用するため、upLaTeX + dvipdfmx のプロジェクトも `task` でコンパイルできます。
 
 `jarticle` や `pLaTeX2e` を要求するローカルクラスは、pLaTeX + dvipdfmx でコンパイルします。
 
