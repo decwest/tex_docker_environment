@@ -99,6 +99,14 @@ tasks:
           INPUT: projects/phd_thesis/phd_dissertation/thesis
           TARGET: main_plan1.tex
 
+  phd-en:
+    desc: Compile the PhD dissertation, English version (lualatex; output/thesis/main_en.pdf)
+    cmds:
+      - task: compile
+        vars:
+          INPUT: projects/phd_thesis/phd_dissertation/thesis
+          TARGET: main_en.tex
+
   phd-plan2:
     desc: Compile the PhD dissertation, structure option 2 (lualatex; output/thesis/main_plan2.pdf)
     cmds:
